@@ -1,0 +1,60 @@
+// !$*UTF8*$!
+{
+    archiveVersion = 1;
+    classes = {};
+    objectVersion = 56;
+    objects = {
+        AAAAAAAAAAAAAAAAAAAAAA04 = {isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA03; };
+        AAAAAAAAAAAAAAAAAAAAAA03 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StepsApp.swift; sourceTree = "<group>"; };
+        AAAAAAAAAAAAAAAAAAAAAA05 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = StepsPreview.app; sourceTree = BUILT_PRODUCTS_DIR; };
+        AAAAAAAAAAAAAAAAAAAAAA06 = {isa = PBXGroup; children = (AAAAAAAAAAAAAAAAAAAAAA03, AAAAAAAAAAAAAAAAAAAAAA07); sourceTree = "<group>"; };
+        AAAAAAAAAAAAAAAAAAAAAA07 = {isa = PBXGroup; children = (AAAAAAAAAAAAAAAAAAAAAA05); name = Products; sourceTree = "<group>"; };
+        AAAAAAAAAAAAAAAAAAAAAA08 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (AAAAAAAAAAAAAAAAAAAAAA04); runOnlyForDeploymentPostprocessing = 0; };
+        AAAAAAAAAAAAAAAAAAAAAA02 = {
+            isa = PBXNativeTarget;
+            buildConfigurationList = AAAAAAAAAAAAAAAAAAAAAA0c;
+            buildPhases = (AAAAAAAAAAAAAAAAAAAAAA08);
+            buildRules = ();
+            dependencies = ();
+            name = StepsPreview;
+            productName = StepsPreview;
+            productReference = AAAAAAAAAAAAAAAAAAAAAA05;
+            productType = "com.apple.product-type.application";
+        };
+        AAAAAAAAAAAAAAAAAAAAAA01 = {
+            isa = PBXProject;
+            attributes = { TargetAttributes = { AAAAAAAAAAAAAAAAAAAAAA02 = { SystemCapabilities = { "com.apple.HealthKit" = { enabled = 1; }; }; }; }; };
+            buildConfigurationList = AAAAAAAAAAAAAAAAAAAAAA0b;
+            compatibilityVersion = "Xcode 14.0";
+            developmentRegion = ja;
+            knownRegions = (ja, Base);
+            mainGroup = AAAAAAAAAAAAAAAAAAAAAA06;
+            productRefGroup = AAAAAAAAAAAAAAAAAAAAAA07;
+            projectDirPath = "";
+            projectRoot = "";
+            targets = (AAAAAAAAAAAAAAAAAAAAAA02);
+        };
+        AAAAAAAAAAAAAAAAAAAAAA09 = {isa = XCBuildConfiguration; buildSettings = { SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; }; name = Debug; };
+        AAAAAAAAAAAAAAAAAAAAAA0a = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                CODE_SIGN_ENTITLEMENTS = Steps.entitlements;
+                CODE_SIGN_STYLE = Automatic;
+                CURRENT_PROJECT_VERSION = 1;
+                GENERATE_INFOPLIST_FILE = YES;
+                INFOPLIST_KEY_CFBundleDisplayName = "歩数検証";
+                INFOPLIST_KEY_NSHealthShareUsageDescription = "今日の歩数を表示するため、ヘルスケアの歩数を読み取ります。";
+                INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+                MARKETING_VERSION = 0.1;
+                PRODUCT_BUNDLE_IDENTIFIER = com.takkeehub.healthtraininglog.stepspreview;
+                PRODUCT_NAME = "$(TARGET_NAME)";
+                SWIFT_VERSION = 5.0;
+                TARGETED_DEVICE_FAMILY = 1;
+            };
+            name = Debug;
+        };
+        AAAAAAAAAAAAAAAAAAAAAA0b = {isa = XCConfigurationList; buildConfigurations = (AAAAAAAAAAAAAAAAAAAAAA09); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+        AAAAAAAAAAAAAAAAAAAAAA0c = {isa = XCConfigurationList; buildConfigurations = (AAAAAAAAAAAAAAAAAAAAAA0a); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+    };
+    rootObject = AAAAAAAAAAAAAAAAAAAAAA01;
+}
