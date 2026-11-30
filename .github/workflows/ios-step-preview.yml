@@ -1,0 +1,27 @@
+name: iOS step preview build
+
+on:
+  push:
+    branches: [prototype/ios-healthkit-steps]
+    paths:
+      - 'ios-step-preview/**'
+      - '.github/workflows/ios-step-preview.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build for iPhone without signing
+        run: |
+          xcodebuild -version
+          xcodebuild build \
+            -project ios-step-preview/StepsPreview.xcodeproj \
+            -target StepsPreview \
+            -configuration Debug \
+            -sdk iphoneos \
+            CODE_SIGNING_ALLOWED=NO
