@@ -20,7 +20,7 @@ struct StepsView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("今日の歩数") {
+                Section {
                     Text(steps.map { "\($0.formatted()) 歩" } ?? "—")
                         .font(.largeTitle.bold())
                         .monospacedDigit()
@@ -35,6 +35,8 @@ struct StepsView: View {
                         Task { await refresh(requestAccess: !connectionRequested) }
                     }
                     .disabled(busy)
+                } header: {
+                    Text("今日の歩数")
                 } footer: {
                     Text("歩数の読み取りのみを使用します。取得した歩数を外部へ送信しません。")
                 }
