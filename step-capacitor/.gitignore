@@ -1,0 +1,6 @@
+node_modules/
+android/
+ios/
+www/
+web-build-*/
+__pycache__/

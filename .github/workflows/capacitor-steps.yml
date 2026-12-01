@@ -1,0 +1,60 @@
+name: Capacitor step preview
+on:
+  push:
+    branches: [prototype/capacitor-steps]
+    paths:
+      - 'step-capacitor/**'
+      - '.github/workflows/capacitor-steps.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: android
+            runner: ubuntu-latest
+          - platform: ios
+            runner: macos-15
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: step-capacitor
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - name: Prepare personal preview assets
+        run: |
+          mkdir -p "$RUNNER_TEMP/personal"
+          git archive HEAD index.html icon.png trainer-male.png trainer-female.png | tar -x -C "$RUNNER_TEMP/personal"
+          node prepare.mjs personal "$RUNNER_TEMP/personal"
+          node --check www/app.js
+      - uses: actions/setup-java@v4
+        if: matrix.platform == 'android'
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Build Android test APK
+        if: matrix.platform == 'android'
+        run: |
+          npx --no-install cap add android
+          python3 configure-native.py android
+          cd android
+          ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        if: matrix.platform == 'android'
+        with:
+          name: health-training-personal-debug
+          path: step-capacitor/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+      - name: Build iPhone target without signing
+        if: matrix.platform == 'ios'
+        run: |
+          npx --no-install cap add ios --packagemanager SPM
+          python3 configure-native.py ios
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build

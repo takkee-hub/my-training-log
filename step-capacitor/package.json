@@ -1,0 +1,16 @@
+{
+  "name": "step-capacitor",
+  "version": "1.0.0",
+  "dependencies": {
+    "@babel/core": "8.1.4",
+    "@babel/plugin-transform-react-jsx": "8.0.1",
+    "@capacitor/android": "7.6.11",
+    "@capacitor/cli": "7.6.11",
+    "@capacitor/core": "7.6.11",
+    "@capacitor/ios": "7.6.11",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tailwindcss": "3.4.19"
+  },
+  "private": true
+}
