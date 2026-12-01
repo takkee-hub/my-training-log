@@ -55,6 +55,11 @@ jobs:
       - name: Build iPhone target without signing
         if: matrix.platform == 'ios'
         run: |
+          mv www .ios-web-assets
+          trap 'mv .ios-web-assets www' EXIT
           npx --no-install cap add ios --packagemanager SPM
+          mv .ios-web-assets www
+          trap - EXIT
+          npx --no-install cap sync ios
           python3 configure-native.py ios
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
