@@ -31,7 +31,7 @@ jobs:
       - name: Prepare personal preview assets
         run: |
           mkdir -p "$RUNNER_TEMP/personal"
-          git archive HEAD index.html icon.png trainer-male.png trainer-female.png | tar -x -C "$RUNNER_TEMP/personal"
+          git -C .. archive HEAD index.html icon.png trainer-male.png trainer-female.png | tar -x -C "$RUNNER_TEMP/personal"
           node prepare.mjs personal "$RUNNER_TEMP/personal"
           node --check www/app.js
       - uses: actions/setup-java@v4
