@@ -5,7 +5,7 @@ import HealthKit
 final class DailySteps: CAPPlugin, CAPBridgedPlugin {
     let identifier = "DailySteps"
     let jsName = "DailySteps"
-    let pluginMethods = [CAPPluginMethod(name: "readToday", returnType: CAPPluginReturnPromise)]
+    let pluginMethods: [CAPPluginMethod] = [CAPPluginMethod(name: "readToday", returnType: CAPPluginReturnPromise)!]
     private let store = HKHealthStore()
 
     @objc func readToday(_ call: CAPPluginCall) {
