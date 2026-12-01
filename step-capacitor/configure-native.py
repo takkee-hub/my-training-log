@@ -21,7 +21,8 @@ if sys.argv[1] == "android":
     java.with_suffix(".kt").write_text(kotlin.replace("jp.takkeelab.healthlog.preview", package), encoding="utf-8")
     java.unlink()
     replace("android/build.gradle", "classpath 'com.android.tools.build:gradle:8.7.2'",
-            "classpath 'com.android.tools.build:gradle:8.7.2'\n        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.1.21'")
+            "classpath 'com.android.tools.build:gradle:8.10.1'\n        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.1.21'")
+    replace("android/variables.gradle", "compileSdkVersion = 35", "compileSdkVersion = 36")
     replace("android/app/build.gradle", "apply plugin: 'com.android.application'",
             "apply plugin: 'com.android.application'\napply plugin: 'org.jetbrains.kotlin.android'\nkotlin { jvmToolchain(21) }")
     replace("android/app/build.gradle", "dependencies {", """dependencies {

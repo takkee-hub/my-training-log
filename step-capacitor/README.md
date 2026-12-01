@@ -13,14 +13,14 @@ Capacitor 7で個人用・無料β用のWeb画面を再利用する検証用プ�
 
 1. `npx cap add android`
 2. `python3 configure-native.py android`
-3. `cd android` のあと、Windowsでは `gradlew.bat assembleDebug`、macOS/Linuxでは `./gradlew assembleDebug`。Android SDK 35が必要です。
+3. `cd android` のあと、Windowsでは `gradlew.bat assembleDebug`、macOS/Linuxでは `./gradlew assembleDebug`。Android SDK 36が必要です。
 4. 検証用APKは `android/app/build/outputs/apk/debug/app-debug.apk`。実機へのインストール後、「今日の歩数」から読み取りを許可します。
 
 Health Connect対応状況と歩数の供給元を確認してください。端末内歩数の標準計測の要件はAndroid 14かつSDK Extension 20以上です。別の供給元からHealth Connectへ同期された歩数も日単位で集計します。
 
 ## iOS
 
-`npx cap add ios --packagemanager SPM`、`python3 configure-native.py ios` の順に実行します。iOS 17以上を対象とします。クラウドの署名なしビルドはコンパイルの検証用です。実機配布準備は別工程です。
+GitHub ActionsのiOSジョブを使います。Capacitor CLIが初回のパッケージ管理方式を引き継ぐように、Web資産を一時移動してからSPMテンプレートを追加し、戻してから別プロセスで同期します。iOS 17以上を対象とします。クラウドの署名なしビルドはコンパイルの検証用です。実機配布準備は別工程です。
 
 ## 実機確認
 

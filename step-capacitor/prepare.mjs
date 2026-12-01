@@ -18,7 +18,11 @@ function uniqueReplace(value, needle, replacement) {
 }
 
 try {
-  cpSync(source, output, { recursive: true });
+  const assets = ["index.html", "icon.png", "trainer-male.png", "trainer-female.png"];
+  if (edition === "beta") assets.push("app.js", "styles.css", "react.production.min.js", "react-dom.production.min.js", "licenses");
+  for (const file of assets) {
+    cpSync(resolve(source, file), resolve(output, file), { recursive: true });
+  }
   let html = readFileSync(resolve(output, "index.html"), "utf8");
   let app;
   if (edition === "personal") {
@@ -32,6 +36,7 @@ try {
     if ([...app.matchAll(writes)].length !== 3) throw new Error("Unexpected personal sync structure");
     app = app.replace(writes, "if (GAS_WEBAPP_URL) await fetch(GAS_WEBAPP_URL, {");
     app = uniqueReplace(app, /\{tab === "home" && \(\s*<div className="space-y-4">/, '$&\n                <window.StepsCard cardClass={cardClass} />');
+    app = uniqueReplace(app, /<button\s+type="button"\s+onClick=\{async \(\) => \{\s*setIsSending\(true\);\s*try \{\s*await loadLogsFromGAS\(\);[\s\S]+?"Sync Sheet"\}\s*<\/button>/, '<span aria-hidden="true" />');
     app = app.replace("この記録をGoogleスプレッドシートからも削除しますか？", "検証アプリ内のこの記録を削除しますか？");
     html = uniqueReplace(html, embedded, '<script src="steps.js"></script>\n  <script src="app.js"></script>');
     html = html.replace(/<script src="https:\/\/(unpkg\.com|cdn\.tailwindcss\.com)[^"]*"><\/script>/g, "");
