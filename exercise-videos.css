@@ -1,0 +1,11 @@
+.exercise-video-panel { padding: 0.875rem; overflow-wrap: anywhere; }
+.exercise-video-panel h3 { font-size: 1rem; font-weight: 700; margin: 0; }
+.exercise-video-row { display: grid; gap: 0.5rem; margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid currentColor; }
+.exercise-video-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.exercise-video-actions button, .exercise-video-actions a { padding: 0.55rem 0.75rem; border: 1px solid currentColor; border-radius: 0.5rem; min-height: 44px; }
+.exercise-video-frame { width: 100%; aspect-ratio: 16 / 9; min-height: 200px; border: 0; background: #000; }
+.exercise-video-frame.vertical { height: min(65vh, 580px); }
+.exercise-video-overlay { position: fixed; inset: 0; z-index: 60; background: rgb(0 0 0 / 70%); display: grid; place-items: center; padding: 1rem; }
+.exercise-video-dialog { width: 100%; max-width: 28rem; max-height: 90vh; max-height: 90dvh; overflow-y: auto; }
+.exercise-video-dialog label { display: grid; gap: 0.25rem; font-size: 0.875rem; }
+.exercise-video-dialog input { width: 100%; padding: 0.65rem; font-size: 1rem; border-width: 1px; border-radius: 0.5rem; }
