@@ -26,8 +26,11 @@
       if (!/^[\w-]{11}$/.test(id || "")) return null;
       const shorts = parts?.[1] === "shorts";
       const link = shorts ? `https://www.youtube.com/shorts/${id}` : `https://www.youtube.com/watch?v=${id}`;
-      return result(shorts ? "YouTube Shorts" : "YouTube", link,
-        `https://www.youtube.com/embed/${id}?autoplay=1&playsinline=1&rel=0`, shorts);
+      return {
+        ...result(shorts ? "YouTube Shorts" : "YouTube", link,
+          `https://www.youtube.com/embed/${id}?autoplay=1&playsinline=1&rel=0`, shorts),
+        thumbnail: `https://img.youtube.com/vi/${id}/hqdefault.jpg`
+      };
     }
     if (host === "instagram.com") {
       const parts = path.match(/^\/(p|reel|reels|tv)\/([\w-]{1,80})(?:\/embed)?\/?$/);
@@ -79,35 +82,59 @@
     return Object.keys(videos).reduce((total, name) => total + list(videos, name).length, 0);
   }
 
+  function VideoPreview({ video, title, onPlay }) {
+    const h = React.createElement;
+    const [imageFailed, setImageFailed] = React.useState(false);
+    const content = [
+      video.thumbnail && !imageFailed
+        ? h("img", { key: "image", src: video.thumbnail, alt: "",
+            onError: () => setImageFailed(true), referrerPolicy: "no-referrer" })
+        : h("span", { key: "service", className: "exercise-video-service" }, video.service),
+      h("span", { key: "play", className: "exercise-video-play", "aria-hidden": true }, "▶")
+    ];
+    const props = { className: "exercise-video-preview", "aria-label": title + "を再生" };
+    return video.embed
+      ? h("button", { ...props, type: "button", onClick: onPlay }, content)
+      : h("a", { ...props, href: video.link, target: "_blank", rel: "noopener noreferrer",
+          "aria-label": title + "を外部で開く" }, content);
+  }
+
   function Player({ exercise, entries, cardClass }) {
     const h = React.createElement;
+    const [selected, setSelected] = React.useState(0);
     const [playing, setPlaying] = React.useState(null);
     if (!entries.length) return null;
+    const index = Math.min(selected, entries.length - 1);
+    const entry = entries[index];
+    const video = identify(entry.url);
+    const title = entry.title || `${exercise}のやり方を確認`;
+    const active = playing === index && video?.embed;
+    const move = step => {
+      setPlaying(null);
+      setSelected((index + step + entries.length) % entries.length);
+    };
+
     return h("section", { className: `exercise-video-panel rounded-2xl border ${cardClass}` },
       h("h3", null, "参考動画"),
-      entries.map((entry, index) => {
-        const video = identify(entry.url);
-        const title = entry.title || `${exercise}のやり方を確認`;
-        const active = playing === index;
-        return h("div", { key: index, className: "exercise-video-row" },
-          h("strong", null, title),
-          h("small", null, video?.service || "設定で動画URLを更新してください"),
-          video && h("div", { className: "exercise-video-actions" },
-            video.embed && h("button", { type: "button", onClick: () => setPlaying(active ? null : index) }, active ? "再生を閉じる" : "アプリ内で再生"),
-            h("a", { href: video.link, target: "_blank", rel: "noopener noreferrer", onClick: () => setPlaying(null) }, "外部で開く")
-          ),
-          video && !video.embed && h("small", null, "共有短縮URLは外部で開けます。アプリ内で再生するには投稿ページのURLを登録してください。"),
-          active && video?.embed && h(React.Fragment, null,
-            h("iframe", {
-              className: video.vertical ? "exercise-video-frame vertical" : "exercise-video-frame",
-              src: video.embed, title, referrerPolicy: "strict-origin-when-cross-origin",
-              allow: "autoplay; encrypted-media; picture-in-picture; fullscreen",
-              allowFullScreen: true
-            }),
-            h("small", null, "公開設定などで再生できない場合は「外部で開く」をお使いください。")
-          )
-        );
-      })
+      h("div", { className: "exercise-video-current" },
+        active ? h("iframe", {
+          className: video.vertical ? "exercise-video-frame vertical" : "exercise-video-frame",
+          src: video.embed, title, referrerPolicy: "strict-origin-when-cross-origin",
+          allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowFullScreen: true
+        }) : video && h(VideoPreview, { key: entry.url, video, title, onPlay: () => setPlaying(index) }),
+        h("strong", null, title),
+        h("small", null, video?.service || "設定で動画URLを更新してください"),
+        video && h("div", { className: "exercise-video-actions" },
+          active && h("button", { type: "button", onClick: () => setPlaying(null) }, "再生を閉じる"),
+          h("a", { href: video.link, target: "_blank", rel: "noopener noreferrer", onClick: () => setPlaying(null) }, "外部で開く")
+        ),
+        video && !video.embed && h("small", null, "アプリ内で再生するには投稿ページのURLを登録してください。")
+      ),
+      entries.length > 1 && h("div", { className: "exercise-video-actions exercise-video-navigation" },
+        h("button", { type: "button", onClick: () => move(-1) }, "前の動画"),
+        h("span", { "aria-live": "polite" }, `${index + 1} / ${entries.length}`),
+        h("button", { type: "button", onClick: () => move(1) }, "次の動画")
+      )
     );
   }
 

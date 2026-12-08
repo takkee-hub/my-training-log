@@ -9,3 +9,10 @@
 .exercise-video-dialog { width: 100%; max-width: 28rem; max-height: 90vh; max-height: 90dvh; overflow-y: auto; }
 .exercise-video-dialog label { display: grid; gap: 0.25rem; font-size: 0.875rem; }
 .exercise-video-dialog input { width: 100%; padding: 0.65rem; font-size: 1rem; border-width: 1px; border-radius: 0.5rem; }
+.exercise-video-current { display: grid; gap: 0.5rem; margin-top: 0.65rem; }
+.exercise-video-preview { display: grid; position: relative; place-items: center; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 0.75rem; background: #151b27; color: #fff; }
+.exercise-video-preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.exercise-video-service { align-self: start; margin-top: 0.8rem; font-weight: 700; }
+.exercise-video-play { position: absolute; display: grid; place-items: center; min-width: 3.5rem; min-height: 2.75rem; border-radius: 0.8rem; background: #b91c1c; color: #fff; font-size: 1.25rem; }
+.exercise-video-navigation { justify-content: space-between; margin-top: 0.75rem; }
+.exercise-video-navigation span { font-variant-numeric: tabular-nums; }
