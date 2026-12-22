@@ -1,0 +1,22 @@
+.htl-reminder-ui{display:grid;gap:.8rem;min-width:0;padding-top:1rem;border-top:1px solid currentColor}
+.htl-reminder-title{font-weight:800;font-size:1.05rem;margin:0}
+.htl-reminder-note{font-size:.875rem;line-height:1.5;opacity:.8;margin:0}
+.htl-reminder-label{font-weight:700;font-size:.95rem;line-height:1.4;margin:0}
+.htl-reminder-check{display:flex;align-items:center;gap:.7rem;min-height:44px;font-weight:700;font-size:.95rem}
+.htl-reminder-check input{width:1.3rem;height:1.3rem;flex:none;accent-color:#f5a84c}
+.htl-reminder-fields{display:grid;gap:.65rem;padding:0;border:0;margin:0;min-inline-size:0}
+.htl-reminder-fields:disabled{opacity:.55}
+.htl-reminder-input{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;min-height:46px;padding:.6rem;border:1px solid #888;border-radius:.6rem;font-size:1rem;color:inherit;background:transparent}
+.htl-reminder-input[type=time]{appearance:none;-webkit-appearance:none;text-align:center}
+.htl-reminder-input::-webkit-date-and-time-value{margin:0;min-width:0;text-align:center}
+.htl-reminder-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.htl-reminder-day{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:52px;border:1px solid #888;border-radius:.55rem;font-size:.9rem;padding:3px 0;color:inherit;background:transparent;font-weight:700}
+.htl-reminder-day span{font-size:1rem;line-height:1.2}
+.htl-reminder-day[aria-pressed=true]{background:#f5a84c;color:#171717;border-color:#f5a84c}
+.htl-reminder-primary,.htl-reminder-secondary{width:100%;min-height:44px;font-weight:800;font-size:.95rem;border-radius:.6rem;line-height:1.35;padding:.6rem .35rem;white-space:normal}
+.htl-reminder-primary{background:#f5a84c;color:#171717;border:1px solid #f5a84c}
+.htl-reminder-secondary{background:transparent;color:inherit;border:1px solid #888}
+.htl-reminder-ui button:disabled{opacity:.45;cursor:not-allowed}
+.htl-reminder-status,.htl-reminder-preview{display:grid;gap:.2rem;border:1px solid #888;border-radius:.6rem;padding:.65rem;overflow-wrap:anywhere;font-size:.9rem}
+.htl-reminder-status p,.htl-reminder-preview p{margin:0}
+.htl-reminder-feedback{font-size:.9rem;line-height:1.5;overflow-wrap:anywhere;margin:0}

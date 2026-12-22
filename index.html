@@ -33,6 +33,12 @@
   </style>
   <link rel="stylesheet" href="exercise-videos.css">
   <script src="exercise-videos.js"></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="htl-reminder-panel.css">
+  <script src="htl-reminder-panel.js"></script>
+  <script src="htl-push-config.js"></script>
+  <script type="module" src="htl-push-bridge.mjs"></script>
+  <script src="htl-live-panel.js"></script>
 </head>
 
 <body class="antialiased selection:bg-red-500 selection:text-white">
@@ -653,6 +659,9 @@ const trainingDates = [
 // 連続トレーニング日数
 // ============================================================
 
+window.HTLLiveReminder?.useCompletion(trainingDates);
+const pushActive = window.HTLLiveReminder?.usePushActive() || false;
+
 const shiftDate = (dateStr, days) => {
   const [y, m, d] = dateStr.split("-").map(Number);
   const date = new Date(Date.UTC(y, m - 1, d + days));
@@ -762,7 +771,7 @@ const streakMessage = restartedToday
 
 // アプリを開いている間だけ表示するリマインダー（端末へのプッシュ通知ではありません）
 useEffect(() => {
-  if (!reminderEnabled) { setReminderBanner(""); return; }
+  if (!reminderEnabled || pushActive) { setReminderBanner(""); return; }
   const check = () => {
     const now = new Date();
     const time = `${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
@@ -782,7 +791,7 @@ useEffect(() => {
   check();
   const timer = setInterval(check, 60000);
   return () => clearInterval(timer);
-}, [reminderEnabled, reminderTime, reminderMode, trainingDates.join("|"), nickname]);
+}, [reminderEnabled, reminderTime, reminderMode, trainingDates.join("|"), nickname, pushActive]);
 
 // ============================================================
 // 選択した健康日の記録
@@ -3547,7 +3556,7 @@ const handleAddTrainingSet = () => {
                  </div>
                  <div className={`p-4 rounded-2xl border space-y-3 ${cardClass}`}>
                    <h2 className="font-bold">🔔 リマインダー</h2>
-                   <p className="text-xs text-gray-400">このバージョンはアプリを開いている間だけお知らせします。閉じた状態でのプッシュ通知・メール送信には未対応です。</p>
+                   <p className="text-xs text-gray-400">アプリを開いている間のお知らせです。プッシュ通知の定期配信が確認できた場合は、この画面内のお知らせを一時停止します。</p>
                    <label className="flex items-center gap-3 py-2 text-sm font-bold">
                      <input type="checkbox" checked={reminderEnabled} onChange={e => setReminderEnabled(e.target.checked)} className="w-5 h-5" />
                      リマインダーを使う
@@ -3561,6 +3570,7 @@ const handleAddTrainingSet = () => {
                      <option value="training">トレーニングの応援</option>
                      <option value="record">記録忘れの確認</option>
                    </select>
+                   {window.HTLLiveReminder && <window.HTLLiveReminder.Panel edition="personal-production" legacyTime={reminderTime} legacyMode={reminderMode} completed={trainingDates.includes(getJapanDate())} inputClass={inputClass} />}
                  </div>
                </div>
              )}
