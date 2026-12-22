@@ -16,7 +16,8 @@ for(const filename of ['exercise-videos.js','exercise-videos.css','icon.png','tr
  assert.deepEqual(fs.readFileSync(filename),cp.execFileSync('git',['show','f5d3e9c0f5126ea364d29248792bd50be12ac8c9:'+filename],{maxBuffer:4e6}));
 }
 const config={window:{}};vm.runInNewContext(fs.readFileSync('htl-push-config.js','utf8'),config);
-assert.equal(config.window.HTLPushConfig.apiOrigin,'');
+assert.equal(config.window.HTLPushConfig.apiOrigin,'https://htl-reminder-prod-personal.yasuhiro-takeuchi-1968.workers.dev');
+assert.equal(new URL(config.window.HTLPushConfig.apiOrigin).protocol,'https:');
 const manifest=JSON.parse(fs.readFileSync('manifest.webmanifest'));
 const baseUrl='https://example.invalid/my-training-log/';
 assert.equal(new URL(manifest.scope,baseUrl).href,baseUrl);
@@ -35,5 +36,5 @@ vm.runInNewContext(fs.readFileSync('htl-push-sw.js','utf8'),{self,clients,URL,Se
  windows=[{url:'https://example.invalid/other/',focus:()=>{throw Error('wrong app')}},{url:baseUrl,focus:async()=>calls.push(['focus'])}];
  handlers.notificationclick({notification:{tag:'htl-reminder',data:{htl:true},close(){}},waitUntil:p=>task=p});await task;
  assert.deepEqual(calls[2],['focus']);
- console.log('PASS: exact baseline preservation, disabled config, assets, manifest and notification click isolation');
+ console.log('PASS: exact baseline preservation, dedicated production endpoint, assets, manifest and notification click isolation');
 })().catch(e=>{console.error(e);process.exitCode=1});
